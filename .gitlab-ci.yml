@@ -1,8 +1,8 @@
 pages:
   stage: deploy
   script:
-    - mkdir public
-    - cp -r * public
+    - mkdir -p public
+    - rsync -a --exclude='public' ./ public/
   artifacts:
     paths:
       - public
